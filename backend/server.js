@@ -9,7 +9,10 @@ const PORT = process.env.PORT || 5000
 
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || '*',
+    origin: [
+      'https://mi-app-frontend-psi.vercel.app',
+      'http://localhost:5173',
+    ],
   })
 )
 
@@ -23,7 +26,7 @@ async function iniciarServidor() {
   await conectarDB()
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Servidor escuchando en el puerto ${PORT}`)
+    console.log(`Servidor corriendo en el puerto ${PORT}`)
   })
 }
 
